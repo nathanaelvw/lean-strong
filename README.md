@@ -37,34 +37,32 @@ Same equipment as Home Workout: an adjustable bench and adjustable dumbbells (4.
 
 ## Putting it on her iPhone
 
-iOS only installs a web app from an **HTTPS** address, so the `iphone-app` folder has to be hosted once.
-It's static files only: no server code and no database, and nobody else's data is ever stored on the host.
+The app is live at **<https://nathanaelvw.github.io/lean-strong/>**. It's hosted on GitHub Pages from
+the public repository <https://github.com/nathanaelvw/lean-strong>, which holds only the app's code.
+Her data never leaves her phone.
 
-The easiest free option is Netlify Drop:
-
-1. On a computer, open <https://app.netlify.com/drop> and sign in (free account).
-2. Drag the whole `iphone-app` folder onto the page. You get a link like `https://something.netlify.app`.
-   (Under *Site configuration → Change site name* you can rename it to something easier to type.)
-3. On her iPhone, open that link **in Safari**, tap **Share → Add to Home Screen → Add**.
-4. Open **Lean & Strong** from the Home Screen icon and fill in her profile.
-
-GitHub Pages or Cloudflare Pages work too. Any static host serving the folder over HTTPS does.
+1. On her iPhone, open the link **in Safari**.
+2. Tap **Share → Add to Home Screen → Add**.
+3. Open **Lean & Strong** from the Home Screen icon and fill in her profile.
 
 **Use the Home Screen icon, not Safari.** On iOS the installed app and Safari keep separate storage,
 and only the installed app's data is safe from Safari's automatic clean-up of sites that haven't been visited for a while.
 
 ## Updating the app later
 
-Edit the files, then run:
+Edit the files in this folder, then run:
 
 ```powershell
 node tools/build-sw.mjs
 node tools/test.mjs
+git add -A
+git commit -m "Describe the change"
+git push
 ```
 
-and upload the folder again: on Netlify, open the site, go to *Deploys*, and drag the folder onto it. The
-app notices the new version next time it is opened and shows **"A new version of the app is ready → Update"**.
-It never reloads in the middle of a workout. Her data is not touched by updates.
+GitHub Pages republishes within a minute or two. The app notices the new version next time it is opened and shows
+**"A new version of the app is ready → Update"**. It never reloads in the middle of a workout. Her data
+is not touched by updates.
 
 `build-sw.mjs` regenerates `sw.js`, the offline cache. If you skip it, phones keep running the old version.
 
