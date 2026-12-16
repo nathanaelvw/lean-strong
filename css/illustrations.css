@@ -1,0 +1,188 @@
+/* Exercise illustrations (inline SVG, drawn by resources/js/illustrations). */
+
+:root {
+    --illo-body: #d9dee8;
+    --illo-body-far: #8d95a8;
+    --illo-shorts: #46516b;
+    --illo-shorts-far: #343d52;
+    --illo-shoe: #20252f;
+    --illo-hair: #3a4252;
+    --illo-shadow: rgb(0 0 0 / 0.38);
+    --illo-equip: #3d4456;
+    --illo-equip-hl: #596179;
+    --illo-frame: #2b313f;
+    --illo-plate: #9aa2b5;
+    --illo-plate-ring: #6c7489;
+    --illo-hub: #dfe3eb;
+    --illo-path: rgb(196 181 253 / 0.55);
+    --illo-arrow: #c4b5fd;
+    --illo-bg: radial-gradient(120% 100% at 50% 0%, rgb(167 139 250 / 0.08), transparent 60%), var(--surface-2);
+}
+:root[data-theme='light'] {
+    --illo-body: #4d5568;
+    --illo-body-far: #a4acbd;
+    --illo-shorts: #232937;
+    --illo-shorts-far: #7d8597;
+    --illo-shoe: #151922;
+    --illo-hair: #1b202a;
+    --illo-shadow: rgb(20 24 34 / 0.18);
+    --illo-equip: #c2c8d3;
+    --illo-equip-hl: #e3e7ee;
+    --illo-frame: #9aa1af;
+    --illo-plate: #5f6779;
+    --illo-plate-ring: #3f4656;
+    --illo-hub: #c9ced8;
+    --illo-path: rgb(214 74 20 / 0.45);
+    --illo-arrow: #d6551b;
+}
+@media (prefers-color-scheme: light) {
+    :root[data-theme='system'] {
+        --illo-body: #4d5568;
+        --illo-body-far: #a4acbd;
+        --illo-shorts: #232937;
+        --illo-shorts-far: #7d8597;
+        --illo-shoe: #151922;
+        --illo-hair: #1b202a;
+        --illo-shadow: rgb(20 24 34 / 0.18);
+        --illo-equip: #c2c8d3;
+        --illo-equip-hl: #e3e7ee;
+        --illo-frame: #9aa1af;
+        --illo-plate: #5f6779;
+        --illo-plate-ring: #3f4656;
+        --illo-hub: #c9ced8;
+        --illo-path: rgb(214 74 20 / 0.45);
+        --illo-arrow: #d6551b;
+    }
+}
+
+.illo { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* Scene */
+.illo-floor { stroke: var(--border-strong); stroke-width: 1.2; stroke-linecap: round; }
+.illo-shadow { fill: var(--illo-shadow); }
+.illo-pad { stroke: var(--illo-equip); stroke-width: 8; stroke-linecap: round; }
+.illo-pad-hl { stroke: var(--illo-equip-hl); stroke-width: 1.6; stroke-linecap: round; }
+.illo-bench-leg { stroke: var(--illo-frame); stroke-width: 3.5; stroke-linecap: round; }
+.illo-bench-foot { stroke: var(--illo-frame); stroke-width: 3; stroke-linecap: round; }
+.illo-backrest { fill: var(--illo-equip); opacity: 0.8; }
+.illo-block { fill: var(--illo-equip); }
+.illo-post { stroke: var(--illo-frame); stroke-width: 5; stroke-linecap: round; }
+
+/* Figure (a filled mannequin; far-side limbs are a darker shade, not see-through) */
+.illo-skin { fill: var(--illo-body); }
+.illo-shorts { fill: var(--illo-shorts); }
+.illo-shoe { fill: var(--illo-shoe); }
+.illo-hair { fill: var(--illo-hair); }
+.illo-far .illo-skin { fill: var(--illo-body-far); }
+.illo-far .illo-shorts { fill: var(--illo-shorts-far); }
+
+/* Target muscle: crisp gradient shape over a soft glow that brightens while it works */
+.illo-hl { fill: url(#illo-grad); }
+.illo-glow { fill: url(#illo-grad); }
+
+/* Dumbbells */
+.illo-plate { fill: var(--illo-plate); }
+.illo-plate-ring { fill: var(--illo-plate-ring); }
+.illo-hub { fill: var(--illo-hub); }
+.illo-handle { stroke: var(--illo-plate-ring); stroke-width: 3; stroke-linecap: round; }
+.illo-db--far { opacity: 0.6; }
+
+/* Motion path: dotted track of the moving part; the arrow it is heading to lights up */
+.illo-path { fill: none; stroke: var(--illo-path); stroke-width: 1.6; stroke-dasharray: 1.5 4; stroke-linecap: round; }
+.illo-arrow { fill: var(--illo-path); transition: fill 160ms ease; }
+.illo-arrow.is-on { fill: var(--illo-arrow); }
+
+.illo-ghost { opacity: 0.22; }
+.illo-ghost .illo-far { opacity: 1; }
+.illo-caption { fill: var(--text-faint); font: 700 10px var(--font); letter-spacing: 0.06em; text-transform: uppercase; }
+.illo-caption--move { fill: var(--text-muted); font-size: 11px; }
+
+/* Warm-up sequences: each move fades in when it takes over (restarts on re-display). */
+.illo--sequence:not(.illo--still) .illo-part { animation: illo-part-in 320ms var(--ease) both; }
+@keyframes illo-part-in { from { opacity: 0; } }
+
+/* Heads-up display: phase label (top right) and pause/play (bottom left) */
+.illo:not(.illo--still) { cursor: pointer; }
+.illo.is-paused { opacity: 0.86; }
+.illo-phase {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgb(10 11 15 / 0.55);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 750;
+    letter-spacing: 0.02em;
+    pointer-events: none;
+}
+:root[data-theme='light'] .illo-phase { background: rgb(255 255 255 / 0.85); color: var(--text); }
+.illo-play {
+    position: absolute;
+    left: 6px;
+    bottom: 6px;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: rgb(10 11 15 / 0.45);
+    color: #fff;
+}
+:root[data-theme='light'] .illo-play { background: rgb(255 255 255 / 0.85); color: var(--text); }
+.illo-play svg { width: 14px; height: 14px; }
+.illo-play:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 2px; }
+
+/* Containers */
+.ex__illo {
+    position: relative;
+    height: 150px;
+    border-radius: 14px;
+    background: var(--illo-bg);
+    overflow: hidden;
+}
+.ex__illo-tag {
+    position: absolute;
+    right: 10px;
+    bottom: 8px;
+    font-size: 0.7rem;
+    font-weight: 750;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+}
+.illo-thumb {
+    position: relative;
+    flex: none;
+    width: 66px;
+    height: 44px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    overflow: hidden;
+}
+.illo-thumb--lg { width: 96px; height: 64px; }
+.illo-thumb .illo { cursor: inherit; }
+.ex:not(.is-active) .ex__illo { height: 100px; }
+.ex__illo--warmup { height: 160px; }
+.rest__illo { width: min(80vw, 320px); height: 140px; }
+
+.swap-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: var(--tap);
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface-2);
+    color: var(--text);
+    text-align: left;
+    transition: transform var(--dur) var(--ease);
+}
+.swap-option:active { transform: scale(0.98); }
+.swap-option__text { flex: 1 1 auto; min-width: 0; display: grid; gap: 4px; }
+.swap-option > svg { width: 20px; height: 20px; flex: none; color: var(--text-muted); }

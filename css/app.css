@@ -1,0 +1,13 @@
+/*
+ * Home Workout stylesheet entry. Compiled locally by Vite into public/build.
+ * No web fonts: a system font stack keeps the app fully offline.
+ */
+@import './tokens.css';
+@import './base.css';
+@import './components.css';
+@import './runner.css';
+@import './charts.css';
+@import './illustrations.css';
+@import './food.css';
+@import './animations.css';
+@import './lean.css';

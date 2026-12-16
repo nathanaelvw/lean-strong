@@ -1,0 +1,133 @@
+/* ==========================================================================
+   Design tokens. Dark is the default theme; [data-theme="light"] switches to
+   light; [data-theme="system"] follows prefers-color-scheme.
+   Text/background pairs below were chosen for ≥ 4.5:1 contrast.
+   ========================================================================== */
+
+:root {
+    color-scheme: dark;
+
+    /* Surfaces */
+    --bg: #0b0a10;
+    --bg-elev: #12141a;
+    --surface-2: #1a1d25;
+    --surface-3: #232733;
+    --border: #2a2f3b;
+    --border-strong: #3a4050;
+
+    /* Text */
+    --text: #f4f5f8;          /* 17.8:1 on --bg-elev */
+    --text-muted: #a8afbf;    /* 8.1:1 */
+    --text-faint: #8a92a5;    /* 5.6:1 */
+
+    /* One accent, delivered as a gradient (dark text on top: ≥ 5.4:1) */
+    --accent: #a78bfa;
+    --accent-2: #f472b6;
+    --accent-grad: linear-gradient(135deg, #2dd4bf 0%, #a78bfa 55%, #f472b6 100%);
+    --accent-text: #c4b5fd;   /* 10:1 on --bg-elev */
+    --accent-soft: rgb(167 139 250 / 0.16);
+    --on-accent: #0a0b0f;
+
+    /* Status (always paired with an icon or a word, never colour alone) */
+    --ok: #46d99b;
+    --ok-soft: rgb(70 217 155 / 0.14);
+    --warn: #ffc44d;
+    --warn-soft: rgb(255 196 77 / 0.14);
+    --bad: #ff6b78;
+    --bad-soft: rgb(255 107 120 / 0.14);
+    --info: #74bcff;
+    --info-soft: rgb(116 188 255 / 0.14);
+
+    /* Charts */
+    --chart-line: #c4b5fd;
+    --chart-line-2: #5eead4;
+    --chart-dot: #f4f5f8;
+    --chart-grid: #2a2f3b;
+    --chart-band: rgb(70 217 155 / 0.12);
+
+    /* Shape & depth */
+    --radius-sm: 10px;
+    --radius: 16px;
+    --radius-lg: 22px;
+    --radius-pill: 999px;
+    --shadow: 0 10px 30px rgb(0 0 0 / 0.35);
+    --shadow-accent: 0 10px 34px rgb(167 139 250 / 0.32);
+
+    /* Type */
+    --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+    --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Consolas, monospace;
+
+    /* Layout */
+    --gutter: 16px;
+    --nav-h: 68px;
+    --tap: 48px;
+    --content-max: 640px;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+    /* Motion */
+    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --dur: 180ms;
+}
+
+:root[data-theme='light'] {
+    color-scheme: light;
+    --bg: #f3f4f7;
+    --bg-elev: #ffffff;
+    --surface-2: #eef0f4;
+    --surface-3: #e3e6ec;
+    --border: #d7dbe3;
+    --border-strong: #b9bfcc;
+    --text: #0e1117;
+    --text-muted: #474e60;
+    --text-faint: #5c6376;
+    --accent-text: #6d28d9;
+    --accent-soft: rgb(124 58 237 / 0.1);
+    --ok: #0d7a4e;
+    --ok-soft: rgb(13 122 78 / 0.1);
+    --warn: #8a5a00;
+    --warn-soft: rgb(196 132 0 / 0.12);
+    --bad: #c01f33;
+    --bad-soft: rgb(192 31 51 / 0.1);
+    --info: #1c5fbf;
+    --info-soft: rgb(28 95 191 / 0.1);
+    --chart-line: #7c3aed;
+    --chart-line-2: #0f766e;
+    --chart-dot: #0e1117;
+    --chart-grid: #dde1e8;
+    --chart-band: rgb(13 122 78 / 0.1);
+    --shadow: 0 8px 24px rgb(15 20 30 / 0.1);
+    --shadow-accent: 0 10px 28px rgb(124 58 237 / 0.22);
+}
+
+@media (prefers-color-scheme: light) {
+    :root[data-theme='system'] {
+        color-scheme: light;
+        --bg: #f3f4f7;
+        --bg-elev: #ffffff;
+        --surface-2: #eef0f4;
+        --surface-3: #e3e6ec;
+        --border: #d7dbe3;
+        --border-strong: #b9bfcc;
+        --text: #0e1117;
+        --text-muted: #474e60;
+        --text-faint: #5c6376;
+        --accent-text: #6d28d9;
+        --accent-soft: rgb(124 58 237 / 0.1);
+        --ok: #0d7a4e;
+        --ok-soft: rgb(13 122 78 / 0.1);
+        --warn: #8a5a00;
+        --warn-soft: rgb(196 132 0 / 0.12);
+        --bad: #c01f33;
+        --bad-soft: rgb(192 31 51 / 0.1);
+        --info: #1c5fbf;
+        --info-soft: rgb(28 95 191 / 0.1);
+        --chart-line: #7c3aed;
+        --chart-line-2: #0f766e;
+        --chart-dot: #0e1117;
+        --chart-grid: #dde1e8;
+        --chart-band: rgb(13 122 78 / 0.1);
+        --shadow: 0 8px 24px rgb(15 20 30 / 0.1);
+        --shadow-accent: 0 10px 28px rgb(124 58 237 / 0.22);
+    }
+}

@@ -1,0 +1,200 @@
+/* Food log (Fuel → Today) and food illustrations (resources/js/food/art.js). */
+
+:root {
+    --fa-plate: #eef0f4;
+    --fa-plate-rim: #c9ced9;
+    --fa-bowl: #56739f;
+    --fa-bowl-rim: #7d97c0;
+    --fa-glass-fill: rgb(255 255 255 / 0.1);
+    --fa-glass-edge: rgb(255 255 255 / 0.55);
+    --fa-cup: #eef0f4;
+    --fa-shadow: rgb(0 0 0 / 0.32);
+    --fa-lid: #2a303c;
+    --fa-cloche: #c3c9d4;
+}
+:root[data-theme='light'] {
+    --fa-plate: #ffffff;
+    --fa-plate-rim: #d7dbe3;
+    --fa-glass-fill: rgb(30 40 60 / 0.04);
+    --fa-glass-edge: rgb(30 40 60 / 0.35);
+    --fa-cup: #ffffff;
+    --fa-shadow: rgb(20 24 34 / 0.12);
+    --fa-lid: #3d4556;
+    --fa-cloche: #b7bdc9;
+}
+@media (prefers-color-scheme: light) {
+    :root[data-theme='system'] {
+        --fa-plate: #ffffff;
+        --fa-plate-rim: #d7dbe3;
+        --fa-glass-fill: rgb(30 40 60 / 0.04);
+        --fa-glass-edge: rgb(30 40 60 / 0.35);
+        --fa-cup: #ffffff;
+        --fa-shadow: rgb(20 24 34 / 0.12);
+        --fa-lid: #3d4556;
+        --fa-cloche: #b7bdc9;
+    }
+}
+
+.food-art { display: block; width: 100%; height: 100%; }
+.fa-plate { fill: var(--fa-plate); }
+.fa-plate-rim { fill: var(--fa-plate-rim); }
+.fa-bowl { fill: var(--fa-bowl); }
+.fa-bowl-rim { fill: var(--fa-bowl-rim); }
+.fa-glass { fill: var(--fa-glass-fill); stroke: var(--fa-glass-edge); stroke-width: 1.2; }
+.fa-cup { fill: var(--fa-cup); }
+.fa-shadow { fill: var(--fa-shadow); }
+.fa-shaker-lid { fill: var(--fa-lid); }
+.fa-cloche { fill: var(--fa-cloche); }
+
+.food-thumb {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 52px;
+    height: 39px;
+    padding: 1px;
+    border-radius: 12px;
+    background: var(--surface-2);
+    overflow: hidden;
+}
+.food-thumb--lg { width: 96px; height: 72px; border-radius: 16px; }
+.food-thumb--sm { width: 40px; height: 30px; border-radius: 9px; }
+
+/* ---------- Food log card ---------- */
+.food-log { display: grid; gap: 14px; }
+.food-log.is-loading { opacity: 0.6; transition: opacity var(--dur) var(--ease); }
+.log-skeleton { min-height: 220px; border-radius: var(--radius); }
+.log-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.log-head__title { display: grid; gap: 2px; text-align: center; flex: 1 1 auto; min-width: 0; }
+.log-head__title .card__title { margin: 0; }
+
+.log-sum { display: grid; gap: 10px; }
+.log-sum__kcal { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 6px; }
+.log-sum__kcal .display { font-size: 2.1rem; line-height: 1; }
+.log-sum__left { margin-left: auto; color: var(--text-muted); font-weight: 750; }
+.log-sum__left.is-over { color: var(--warn); }
+.log-macros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.log-macro { display: grid; gap: 5px; }
+
+.log-bar { position: relative; display: block; height: 8px; border-radius: 999px; background: var(--surface-3); overflow: hidden; }
+.log-bar--kcal { height: 10px; }
+.log-bar__fill {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--accent-grad);
+    transform-origin: left center;
+    transition: transform 420ms var(--ease);
+}
+.log-bar--protein .log-bar__fill { background: linear-gradient(90deg, #2dd4bf, #f472b6); }
+.log-bar--carbs .log-bar__fill { background: linear-gradient(90deg, #f6c445, #f39a2c); }
+.log-bar--fat .log-bar__fill { background: linear-gradient(90deg, #74bcff, #5a8dff); }
+.log-bar.is-over .log-bar__fill { background: var(--warn); }
+
+.log-whey {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: var(--radius);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+}
+
+.log-slot { display: grid; gap: 8px; padding-top: 12px; border-top: 1px solid var(--border); }
+.log-slot__head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.log-slot__head h3 { margin: 0; font-size: 1rem; font-weight: 800; }
+.log-slot__actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.log-entries { display: grid; gap: 6px; }
+.log-entry, .log-pick__main, .log-idea {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: var(--tap);
+    padding: 6px 10px 6px 6px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    color: var(--text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: transform var(--dur) var(--ease);
+}
+.log-entry:active, .log-pick__main:active, .log-idea:active { transform: scale(0.985); }
+.log-entry.is-pending { border-style: dashed; }
+.log-entry__text { display: grid; gap: 1px; flex: 1 1 auto; min-width: 0; }
+.log-entry__name { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.log-entry__nums { display: grid; justify-items: end; flex: none; line-height: 1.15; }
+.log-entry__nums b { font-size: 1rem; }
+.log-sync { display: flex; align-items: center; gap: 6px; color: var(--warn); margin: 0; }
+
+/* Photos */
+.log-photos { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+.log-photo {
+    position: relative;
+    flex: none;
+    width: 72px;
+    height: 72px;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--surface-3);
+    cursor: pointer;
+}
+.log-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.log-photo.is-uploading img { opacity: 0.5; }
+.log-photo.is-uploading > :not(img) { position: absolute; inset: 0; margin: auto; color: var(--text); }
+.log-photo.is-failed { outline: 2px solid var(--warn); outline-offset: -2px; }
+.log-photo.is-failed svg { width: 24px; height: 24px; }
+.log-photo-full { width: 100%; height: auto; max-height: 70vh; object-fit: contain; border-radius: var(--radius); background: var(--surface-2); }
+.spinner { display: block; width: 22px; height: 22px; border-radius: 50%; border: 3px solid var(--border-strong); border-top-color: var(--accent); animation: spin 800ms linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Add-food sheet */
+.seg--tabs button[aria-selected='true'] { background: var(--bg-elev); color: var(--text); box-shadow: 0 0 0 2px var(--accent) inset; }
+.seg--tabs button { min-height: 40px; font-size: 0.85rem; }
+.log-pick { display: grid; gap: 6px; max-height: min(52vh, 460px); overflow-y: auto; overscroll-behavior: contain; }
+.log-pick__row { display: flex; align-items: center; gap: 4px; }
+.log-pick__more { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.log-pick__more .btn { padding-inline: 6px; font-size: 0.85rem; }
+.log-pick__hero { gap: 12px; }
+.log-star svg { color: var(--text-faint); }
+.log-star.is-on svg { color: #ffc44d; fill: #ffc44d; }
+.log-amount { grid-template-columns: 56px 1fr 56px; }
+.log-amount__value { display: flex; align-items: baseline; justify-content: center; gap: 6px; }
+.log-amount__value .input { width: 6.5ch; padding: 6px 4px; border: 0; background: transparent; font-size: 1.6rem; font-weight: 850; text-align: center; }
+.log-preview { margin: 0; }
+.log-nutrients { gap: 10px; }
+.log-idea .log-idea__art { display: flex; gap: 2px; flex: none; }
+.chip--btn { cursor: pointer; color: var(--text); }
+.field__label { font-size: 0.9rem; font-weight: 700; }
+
+/* Food guide and sample days */
+.food__top { display: flex; align-items: center; gap: 12px; }
+.food__log { margin-left: auto; }
+.plan-art { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0 2px; }
+
+:root[data-motion='reduced'] .spinner { animation-duration: 2.4s; }
+
+/* Today: fuel meters (SVG widths, CSP-safe) */
+.fuel-meters { display: grid; gap: 6px; }
+.fuel-meter { display: block; width: 100%; height: 8px; }
+.fuel-meter__track { fill: var(--surface-3); }
+.fuel-meter__kcal { fill: url(#ring-grad); }
+.fuel-meter__protein { fill: #f472b6; }
+
+/* Phone-width polish */
+.log-macro__label { font-weight: 700; }
+.log-whey { flex-wrap: wrap; }
+.log-whey__text { display: grid; gap: 2px; flex: 1 1 150px; min-width: 0; }
+.log-whey__actions { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.log-entry__kcal { white-space: nowrap; }
+.log-back { justify-self: start; }
+.log-idea { align-items: flex-start; padding: 10px 12px; }
+.log-idea > svg { width: 20px; height: 20px; flex: none; margin-top: 2px; color: var(--accent-text); }
+.log-idea__name { font-weight: 700; }
+.log-idea .log-idea__art { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.log-pick__main > .food-thumb, .log-entry > .food-thumb { flex: none; }

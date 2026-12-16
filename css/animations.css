@@ -1,0 +1,142 @@
+/*
+ * Motion. Transform/opacity only. Everything here is neutralised by the reduced-motion
+ * rule in base.css (Me → Motion "Reduce", or "Match device" on a device that asks for
+ * reduced motion), plus the explicit opt-outs below.
+ */
+
+/* ---------- Page-to-page transitions (cross-document View Transitions; ignored where unsupported) */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: vt-out 150ms var(--ease) both; }
+::view-transition-new(root) { animation: vt-in 260ms var(--ease) both; }
+.nav { view-transition-name: bottom-nav; }
+.nav__dot { view-transition-name: nav-dot; }
+@keyframes vt-out { to { opacity: 0; transform: translateY(-6px); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(10px); } }
+
+:root[data-motion='reduced']::view-transition-group(*),
+:root[data-motion='reduced']::view-transition-old(*),
+:root[data-motion='reduced']::view-transition-new(*) { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+    :root[data-motion='system']::view-transition-group(*),
+    :root[data-motion='system']::view-transition-old(*),
+    :root[data-motion='system']::view-transition-new(*) { animation: none !important; }
+}
+
+/* ---------- Staggered entrance (server-rendered screens; the runner re-renders constantly) */
+body:not([data-page='runner']) .page-head,
+body:not([data-page='runner']) main > .stack > *,
+body:not([data-page='runner']) main > .card,
+body:not([data-page='runner']) main > .banner {
+    animation: rise 440ms var(--ease) both;
+}
+body:not([data-page='runner']) main > .stack > :nth-child(2) { animation-delay: 50ms; }
+body:not([data-page='runner']) main > .stack > :nth-child(3) { animation-delay: 100ms; }
+body:not([data-page='runner']) main > .stack > :nth-child(4) { animation-delay: 150ms; }
+body:not([data-page='runner']) main > .stack > :nth-child(5) { animation-delay: 200ms; }
+body:not([data-page='runner']) main > .stack > :nth-child(n + 6) { animation-delay: 240ms; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+
+/* ---------- Bars fill in */
+.muscle__track .mt-fill,
+.bar-svg .mt-fill {
+    transform-box: fill-box;
+    transform-origin: left center;
+    animation: grow-x 800ms var(--ease) both 180ms;
+}
+@keyframes grow-x { from { transform: scaleX(0); } }
+
+/* ---------- Primary call to action breathes */
+.btn--cta { position: relative; isolation: isolate; }
+.btn--cta::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--accent-grad);
+    filter: blur(16px);
+    opacity: 0.3;
+    animation: breathe 3s ease-in-out infinite;
+}
+@keyframes breathe { 50% { opacity: 0.62; transform: scale(1.03); } }
+
+/* ---------- Bottom navigation */
+.nav a svg { transition: transform var(--dur) var(--ease); }
+.nav a[aria-current='page'] svg { transform: translateY(-2px); }
+.nav__dot {
+    position: absolute;
+    top: 0;
+    left: 30%;
+    right: 30%;
+    height: 3px;
+    border-radius: 0 0 3px 3px;
+    background: var(--accent-grad);
+}
+
+/* ---------- Runner micro-interactions */
+.ex.is-entering { animation: card-in 340ms var(--ease) both; }
+@keyframes card-in { from { opacity: 0; transform: translateX(18px); } }
+
+.set-dot.is-pop { animation: pop 460ms cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+@keyframes pop {
+    0% { opacity: 0; transform: scale(0.4); }
+    60% { opacity: 1; transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+.stepper output.is-bump { animation: bump 220ms var(--ease); }
+@keyframes bump { 45% { transform: scale(1.14); } }
+
+.rest:not([hidden]) .rest__inner { animation: rest-in 300ms var(--ease) both; }
+@keyframes rest-in { from { opacity: 0; transform: scale(0.94); } }
+.rest.is-ending .ring { animation: pulse 1s ease-in-out infinite; }
+@keyframes pulse { 50% { transform: scale(1.045); } }
+.rest.is-done .ring__time { animation: go 640ms cubic-bezier(0.3, 1.7, 0.5, 1) both; }
+@keyframes go { 0% { transform: scale(0.55); } 60% { transform: scale(1.18); } 100% { transform: scale(1); } }
+
+.trophy-bounce { animation: trophy 900ms cubic-bezier(0.3, 1.6, 0.5, 1) both 200ms; }
+@keyframes trophy { 0% { opacity: 0; transform: translateY(-14px) scale(0.6) rotate(-12deg); } 100% { opacity: 1; transform: none; } }
+
+/* ---------- Confetti (CSS only; positions/colours come from this stylesheet, not inline styles) */
+.confetti { position: fixed; inset: 0; z-index: 70; overflow: hidden; pointer-events: none; }
+.confetti i {
+    position: absolute;
+    top: -16px;
+    left: var(--l);
+    width: 8px;
+    height: 13px;
+    border-radius: 2px;
+    background: var(--c);
+    opacity: 0;
+    animation: confetti 2.6s var(--d) cubic-bezier(0.2, 0.7, 0.4, 1) forwards;
+}
+@keyframes confetti {
+    0% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg); }
+    85% { opacity: 1; }
+    100% { opacity: 0; transform: translate3d(var(--x), 105vh, 0) rotate(var(--r)); }
+}
+.confetti i:nth-child(1)  { --l: 6%;  --x: 30px;  --r: 320deg;  --d: 0s;    --c: #2dd4bf; }
+.confetti i:nth-child(2)  { --l: 14%; --x: -20px; --r: -260deg; --d: 0.08s; --c: #a78bfa; }
+.confetti i:nth-child(3)  { --l: 22%; --x: 40px;  --r: 400deg;  --d: 0.16s; --c: #46d99b; }
+.confetti i:nth-child(4)  { --l: 30%; --x: -35px; --r: -380deg; --d: 0.04s; --c: #f472b6; }
+.confetti i:nth-child(5)  { --l: 38%; --x: 15px;  --r: 300deg;  --d: 0.22s; --c: #74bcff; }
+.confetti i:nth-child(6)  { --l: 46%; --x: -45px; --r: -300deg; --d: 0.12s; --c: #2dd4bf; }
+.confetti i:nth-child(7)  { --l: 54%; --x: 35px;  --r: 360deg;  --d: 0.02s; --c: #a78bfa; }
+.confetti i:nth-child(8)  { --l: 62%; --x: -25px; --r: -420deg; --d: 0.18s; --c: #46d99b; }
+.confetti i:nth-child(9)  { --l: 70%; --x: 45px;  --r: 280deg;  --d: 0.1s;  --c: #f472b6; }
+.confetti i:nth-child(10) { --l: 78%; --x: -15px; --r: -340deg; --d: 0.26s; --c: #74bcff; }
+.confetti i:nth-child(11) { --l: 86%; --x: 25px;  --r: 380deg;  --d: 0.06s; --c: #2dd4bf; }
+.confetti i:nth-child(12) { --l: 94%; --x: -40px; --r: -280deg; --d: 0.2s;  --c: #a78bfa; }
+.confetti i:nth-child(13) { --l: 10%; --x: 50px;  --r: 440deg;  --d: 0.34s; --c: #f472b6; }
+.confetti i:nth-child(14) { --l: 34%; --x: -50px; --r: -320deg; --d: 0.4s;  --c: #46d99b; }
+.confetti i:nth-child(15) { --l: 58%; --x: 20px;  --r: 300deg;  --d: 0.3s;  --c: #74bcff; }
+.confetti i:nth-child(16) { --l: 82%; --x: -30px; --r: -400deg; --d: 0.38s; --c: #2dd4bf; }
+.confetti i:nth-child(17) { --l: 26%; --x: 10px;  --r: 260deg;  --d: 0.46s; --c: #a78bfa; }
+.confetti i:nth-child(18) { --l: 66%; --x: -10px; --r: -360deg; --d: 0.5s;  --c: #f472b6; }
+
+:root[data-motion='reduced'] .confetti,
+:root[data-motion='reduced'] .btn--cta::before { display: none; }
+@media (prefers-reduced-motion: reduce) {
+    :root[data-motion='system'] .confetti,
+    :root[data-motion='system'] .btn--cta::before { display: none; }
+}
